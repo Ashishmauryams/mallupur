@@ -9,6 +9,7 @@ import {
     Info,
     Dot,
     ShieldCog,
+    Boxes
 } from "lucide-react";
 export const sidebarMenu = [
     {
@@ -16,6 +17,12 @@ export const sidebarMenu = [
         path: "/home",
         icon: LayoutDashboard,
         permission: ["ADMIN", "USER"]
+    },
+    {
+        label: "AI Dashboard",
+        path: "/aiDashboard",
+        icon: Boxes,
+        permission: ["ADMIN"]
     },
     {
         label: "Users",
@@ -27,7 +34,7 @@ export const sidebarMenu = [
         label: "Project",
         path: "/project",
         icon: ShieldCog,
-        permission: ["ADMIN","USER"]
+        permission: ["ADMIN", "USER"]
     },
     {
         label: "News",

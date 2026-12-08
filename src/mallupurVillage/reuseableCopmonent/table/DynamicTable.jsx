@@ -13,49 +13,29 @@ import "./DynamicTable.scss";
 import Loader from "../loader/Loader";
 
 const DynamicTable = ({
-    // ================= DATA =================
     data = [],
     columns = [],
-
-    // ================= TABLE HEADER =================
     tableTitle = "Data Table",
     tableSubtitle = "",
     showRecordCount = true,
-
-    // ================= FILTER =================
     filters = [],
     filterValues = {},
     onFilterChange,
     onFilterApply,
     onClear = {},
-
-    // ================= ACTIONS =================
     onView,
     onDelete,
-
-    // ================= LOADING =================
     loading = false,
     deleteLoading = null,
-
-    // ================= OTHER =================
     emptyMessage = "No data found",
     showActions = true,
-
-    // ================= PAGINATION =================
     pageSize = 5,
     showPagination = true,
 }) => {
 
-    // =================================================
-    // PAGINATION STATE
-    // =================================================
 
     const [currentPage, setCurrentPage] = useState(1);
 
-
-    // =================================================
-    // FILTER FUNCTIONS
-    // =================================================
 
     const handleFilterChange = (key, value) => {
 
@@ -78,7 +58,7 @@ const DynamicTable = ({
             onFilterApply(filterValues);
         }
 
-        // Search/filter ke baad page 1 par chale jayenge
+
         setCurrentPage(1);
 
     };
@@ -93,15 +73,9 @@ const DynamicTable = ({
     };
 
 
-    // =================================================
-    // PAGINATION
-    // =================================================
-
     const totalPages = Math.ceil(normalizedData?.length / pageSize);
 
-
     const startIndex = (currentPage - 1) * pageSize;
-
 
     const endIndex = startIndex + pageSize;
 
@@ -111,10 +85,6 @@ const DynamicTable = ({
         endIndex
     );
 
-
-    // =================================================
-    // DATA CHANGE HONE PAR PAGE RESET
-    // =================================================
 
     useEffect(() => {
 
@@ -134,10 +104,6 @@ const DynamicTable = ({
 
     }, [normalizedData.length, totalPages, currentPage]);
 
-
-    // =================================================
-    // PAGE CHANGE
-    // =================================================
 
     const handlePrevious = () => {
 
@@ -164,15 +130,9 @@ const DynamicTable = ({
     };
 
 
-    // =================================================
-    // RENDER
-    // =================================================
-
     return (
 
         <section className="dynamic-table">
-
-            {/* ================= TABLE HEADER ================= */}
             <div className="dynamic-table__header">
 
                 <div className="dynamic-table__heading">
@@ -194,10 +154,6 @@ const DynamicTable = ({
 
             </div>
 
-            {/* =================================================
-                FILTERS
-            ================================================= */}
-
             {filters?.length > 0 && (
 
                 <div className="dynamic-table__filters">
@@ -216,7 +172,6 @@ const DynamicTable = ({
 
                             <div className="dynamic-table__filter-control">
 
-                                {/* ================= SEARCH ================= */}
 
                                 {filter?.type === "search" && (
                                     <>
@@ -258,8 +213,6 @@ const DynamicTable = ({
                                 )}
 
 
-                                {/* ================= TEXT ================= */}
-
                                 {filter.type === "text" && (
 
                                     <input
@@ -282,7 +235,6 @@ const DynamicTable = ({
                                 )}
 
 
-                                {/* ================= SELECT ================= */}
 
                                 {filter?.type === "select" && (
 
@@ -331,15 +283,10 @@ const DynamicTable = ({
             )}
 
 
-            {/* =================================================
-                TABLE
-            ================================================= */}
-
             <div className="dynamic-table__wrapper">
 
                 <table className="dynamic-table__table">
 
-                    {/* ================= TABLE HEADER ================= */}
 
                     <thead>
 
@@ -366,14 +313,7 @@ const DynamicTable = ({
 
                     </thead>
 
-
-                    {/* ================= TABLE BODY ================= */}
-
                     <tbody>
-
-                        {/* =================================================
-                            LOADING
-                        ================================================= */}
 
                         {loading && (
 
@@ -401,10 +341,6 @@ const DynamicTable = ({
                         )}
 
 
-                        {/* =================================================
-                            EMPTY
-                        ================================================= */}
-
                         {!loading && normalizedData?.length === 0 && (
 
                             <tr>
@@ -427,16 +363,10 @@ const DynamicTable = ({
                         )}
 
 
-                        {/* =================================================
-                            DATA
-                        ================================================= */}
-
                         {!loading &&
                             currentData?.map((item) => (
 
                                 <tr key={item?.id}>
-
-                                    {/* ================= COLUMNS ================= */}
 
                                     {columns?.map((column) => (
 
@@ -451,15 +381,12 @@ const DynamicTable = ({
                                     ))}
 
 
-                                    {/* ================= ACTIONS ================= */}
-
                                     {showActions && (
 
                                         <td>
 
                                             <div className="dynamic-table__actions">
 
-                                                {/* ================= VIEW ================= */}
 
                                                 {onView && (
 
@@ -480,9 +407,6 @@ const DynamicTable = ({
                                                     </button>
 
                                                 )}
-
-
-                                                {/* ================= DELETE ================= */}
 
                                                 {onDelete && (
 
@@ -536,19 +460,12 @@ const DynamicTable = ({
 
                 </table>
 
-
-                {/* =================================================
-                    PAGINATION
-                ================================================= */}
-
                 {showPagination &&
                     !loading &&
                     normalizedData?.length > 0 &&
                     totalPages > 1 && (
 
                         <div className="dynamic-table__pagination">
-
-                            {/* ================= PREVIOUS ================= */}
 
                             <button
                                 type="button"
@@ -565,9 +482,6 @@ const DynamicTable = ({
                                 </span>
 
                             </button>
-
-
-                            {/* ================= PAGE NUMBERS ================= */}
 
                             <div className="dynamic-table__pages">
 
@@ -601,8 +515,6 @@ const DynamicTable = ({
 
                             </div>
 
-
-                            {/* ================= NEXT ================= */}
 
                             <button
                                 type="button"

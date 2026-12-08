@@ -30,13 +30,27 @@ const API_URL = {
     GET_ALL_PROJECT: "/v2/village/find",
     GET_DETAILS_BY_ID: (id) => `/v2/village/byid/${id}`,
     GET_UPDATE_PROJECT: (id) => `/v2/village/update/${id}`,
-    GET_DELETE_PROJECT: (id) => `/v2/village/delete/byid/${id}`
+    GET_DELETE_PROJECT: (id) => `/v2/village/delete/${id}`
   },
   ADMIN_DASHBORAD: {
     GET_TOTAL_NUMBER: "/v1/dashboard/count"
   },
   AICHAT: {
     GET_ASK_AI: "/ai/ask"
+  },
+  NOTIFICATION: {
+    GET_NOTIFICATION: "/v1/notifications",
+    GET_UNREAD_COUNT: "/v1/notifications/unread-count",
+    MARK_AS_READ: (id) => `/v1/notifications/${id}/read`,
+    MARK_ALL_READ: "/v1/notifications/read-all"
+  },
+  NEWS: {
+    GET_CREATE_NEWS: "/v1/news/admin/news",
+    GET_ALL_NEWS: "/v1/admin/news",
+    GET_NEWS_BY_ID: (id) => `/v1/admin/news/${id}`,
+    UPDATE_NEWS: (id) => `/v1/admin/news/${id}`,
+    DELETE_NEWS: (id) => `/v1/admin/news/${id}`,
+    GET_NEWS_BY_USER: "/v1/news"
   }
 
 };

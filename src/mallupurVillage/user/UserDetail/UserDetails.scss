@@ -2,9 +2,6 @@
     width: 100%;
     padding: 28px 24px 40px;
 
-    // ==========================================
-    // TOP BAR
-    // ==========================================
 
     &__topbar {
         display: flex;
@@ -54,20 +51,19 @@
         transition: 0.2s ease;
 
         &--edit {
-            border: 1px solid #d9dedb;
-            background: var(--primaryBg-color);
-            color: var(--text-primary);
+            border: 1px solid var(--button-border);
+            background: var(--button-bg);
+            color: var(--button-text);
 
             &:hover {
-                border-color: var(--primary-color);
-                color: var(--primary-color);
+               background-color: var(--button-hover);
             }
         }
 
         &--delete {
-            border: 1px solid #fecaca;
-            background: #fff7f7;
-            color: #dc2626;
+            border: 1px solid var(--danger-border);
+            background: var(--danger-bg);
+            color: var(--danger-text);
 
             &:hover {
                 border-color: #ef4444;
@@ -76,10 +72,6 @@
         }
     }
 
-    // ==========================================
-    // PROFILE HEADER
-    // ==========================================
-
     &__profile {
         position: relative;
         display: flex;
@@ -87,9 +79,9 @@
         gap: 18px;
         padding: 25px;
         margin-bottom: 20px;
-        border: 1px solid #e6e9e7;
+        border: 1px solid var(--border);
         border-radius: 14px;
-        background: var(--primaryBg-color);
+        background: var(--bg-primary);
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
         overflow: hidden;
 
@@ -100,7 +92,7 @@
             left: 0;
             width: 4px;
             height: 100%;
-            background: var(--primary-color);
+            background: var(--primary);
         }
     }
 
@@ -113,7 +105,7 @@
         justify-content: center;
         border: 4px solid var(--primary-light);
         border-radius: 50%;
-        background: var(--primary-color);
+        background: var(--primary);
         color: #ffffff;
         font-size: 29px;
         font-weight: 700;
@@ -147,7 +139,7 @@
         padding: 4px 9px;
         border-radius: 20px;
         background: var(--primary-light);
-        color: var(--primary-color);
+        color: var(--primary);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.3px;
@@ -172,7 +164,7 @@
         align-items: center;
         gap: 6px;
         margin: 7px 0 0;
-        color: #9ca3af;
+        color: var(--text-muted);
         font-size: 12px;
     }
 
@@ -182,10 +174,10 @@
         align-items: flex-end;
         gap: 3px;
         padding-left: 20px;
-        border-left: 1px solid #edf0ee;
+        border-left: 1px solid var(--border);
 
         span {
-            color: #9ca3af;
+            color: var(--text-muted);
             font-size: 11px;
             font-weight: 500;
         }
@@ -213,9 +205,9 @@
 
     &__section {
         padding: 22px;
-        border: 1px solid #e6e9e7;
+        border: 1px solid var(--border);
         border-radius: 14px;
-        background: var(--primaryBg-color);
+        background: var(--bg-primary);
         box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
     }
 
@@ -225,7 +217,7 @@
         gap: 11px;
         padding-bottom: 18px;
         margin-bottom: 20px;
-        border-bottom: 1px solid #edf0ee;
+        border-bottom: 1px solid var(--border);
     }
 
     &__section-icon {
@@ -237,7 +229,7 @@
         justify-content: center;
         border-radius: 9px;
         background: var(--primary-light);
-        color: var(--primary-color);
+        color: var(--primary);
     }
 
     &__section-heading h2 {
@@ -253,10 +245,6 @@
         font-size: 12px;
     }
 
-    // ==========================================
-    // PERSONAL INFORMATION
-    // ==========================================
-
     &__grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -270,7 +258,7 @@
     &__label {
         display: block;
         margin-bottom: 7px;
-        color: #8b9290;
+        color: var(--text-muted);
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.3px;
@@ -283,22 +271,18 @@
         gap: 9px;
         min-height: 40px;
         padding: 0 12px;
-        border: 1px solid #edf0ee;
+        border: 1px solid var(--border);
         border-radius: 8px;
-        background: #fafcfb;
+        background: var(--bg-secondary);
         color: var(--text-primary);
         font-size: 14px;
         font-weight: 500;
 
         svg {
             flex-shrink: 0;
-            color: var(--primary-color);
+            color: var(--primary);
         }
     }
-
-    // ==========================================
-    // ACCOUNT INFORMATION
-    // ==========================================
 
     &__account-grid {
         display: grid;
@@ -313,9 +297,9 @@
         justify-content: center;
         gap: 8px;
         padding: 15px;
-        border: 1px solid #edf0ee;
+        border: 1px solid var(--border);
         border-radius: 9px;
-        background: #fafcfb;
+        background: var(--bg-secondary);
 
         strong {
             color: var(--text-primary);
@@ -325,16 +309,12 @@
     }
 
     &__account-label {
-        color: #8b9290;
+        color: var(--text-muted);
         font-size: 11px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.25px;
     }
-
-    // ==========================================
-    // RESPONSIVE
-    // ==========================================
 
     @media (max-width: 768px) {
         padding: 20px 0 30px;

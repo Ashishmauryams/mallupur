@@ -1,8 +1,8 @@
 .profile-page {
     width: 100%;
     min-height: 100%;
-    background: #f8fafc;
-    color: #1f2937;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
 
     &__header {
         display: flex;
@@ -16,13 +16,13 @@
         margin: 0;
         font-size: 32px;
         font-weight: 700;
-        color: #111827;
+        color: var(--text-primary);
     }
 
     &__description {
         margin: 8px 0 0;
         font-size: 15px;
-        color: #6b7280;
+        color: var(--bg-secondary);
     }
 
     &__edit-btn {
@@ -61,7 +61,7 @@
 
         background: var(--bg-primary);
 
-        border: 1px solid var(--button-border);
+        border: 1px solid var(--border);
         border-radius: 16px;
 
         box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
@@ -120,14 +120,14 @@
 
             font-size: 24px;
             font-weight: 700;
-            color: #111827;
+            color: var(--text-primary);
         }
 
         p {
             margin: 0 0 10px;
 
             font-size: 14px;
-            color: #6b7280;
+            color: var(--bg-muted);
         }
     }
 
@@ -149,7 +149,7 @@
     &__divider {
         width: 100%;
         height: 1px;
-        background: #e5e7eb;
+        background: var(--border);
     }
 
     &__section {
@@ -161,7 +161,7 @@
 
         font-size: 18px;
         font-weight: 700;
-        color: #111827;
+        color: var(--text-primary);
     }
 
     &__info-grid {
@@ -177,10 +177,10 @@
 
         padding: 16px;
 
-        border: 1px solid var(--button-border);
+        border: 1px solid var(--border);
         border-radius: 10px;
 
-        background: #fafafa;
+        background: var(--input-bg);
 
         >div:last-child {
             min-width: 0;
@@ -192,7 +192,7 @@
 
             font-size: 12px;
             font-weight: 600;
-            color: #6b7280;
+            color: var(--text-muted);
         }
 
         p {
@@ -200,7 +200,7 @@
 
             font-size: 14px;
             font-weight: 600;
-            color: #1f2937;
+            color: var(--text-secondary);
 
             word-break: break-word;
         }
@@ -224,8 +224,8 @@
     &__account {
         padding: 30px;
 
-        border-top: var(--boxBorder-color);
-        background: #fafafa;
+        border-top: var(--border);
+        background: var(--bg-primary);
     }
 
     &__account-row {
@@ -236,10 +236,10 @@
         >div {
             padding: 16px;
 
-            border: 1px solid var(--button-border);
+            border: 1px solid var(--border);
             border-radius: 10px;
 
-            background: #ffffff;
+            background: var(--bg-primary);
         }
 
         span {
@@ -248,7 +248,7 @@
 
             font-size: 12px;
             font-weight: 600;
-            color: #6b7280;
+            color: var(--text-muted);
         }
 
         p {
@@ -256,7 +256,7 @@
 
             font-size: 14px;
             font-weight: 600;
-            color: #1f2937;
+            color: var(--text-secondary);
         }
     }
 
@@ -332,5 +332,65 @@
         &__info-item {
             padding: 14px;
         }
+    }
+}
+
+/* Fullscreen Image View Overlay */
+.profile-image-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-in-out;
+
+    &__content {
+        position: relative;
+        max-width: 90vw;
+        max-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__img {
+        max-width: 100%;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    &__close {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        cursor: pointer;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+
+        &:hover {
+            transform: scale(1.1);
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }

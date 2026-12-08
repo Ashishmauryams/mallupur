@@ -123,7 +123,7 @@ const VillageProjectDetails = () => {
 
                 <div className="container">
                     <div className="village-project-details__topbar">
-                        <BackButton path={"/projects/all"} />
+                        <BackButton path={-1} />
 
                         <Button
                             fontWeight="650"

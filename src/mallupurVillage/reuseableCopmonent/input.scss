@@ -5,7 +5,7 @@
         display: block;
         margin-bottom: 8px;
 
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
 
         color: var(--text-primary);
@@ -26,17 +26,17 @@
     height: 60px;
 
     padding: 0 14px;
-    background-color: var(--bg-primary);
+    background-color: var(--input-bg);
     color: var(--text-primary);
 
     box-sizing: border-box;
 
-    border: 1px solid #d9dee7;
+    border: 1px solid var(--input-border);
     border-radius: 9px;
 
     outline: none;
 
-    font-size: 16px;
+    font-size: 14px;
 
     transition: 0.3s;
 

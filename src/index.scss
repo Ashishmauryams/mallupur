@@ -37,112 +37,250 @@ body {
     font-family: var(--font-primary);
 }
 
-:root {
+// :root {
 
+//     --font-primary: "Poppins", sans-serif;
+
+
+//     --primary: #29864e;
+//     --primary-hover: #238548;
+//     --primary-light: #e7fbf0;
+//     --primary-soft: #f1faf5;
+
+
+//     --text-primary: #162131;
+//     --text-secondary: #6b7280;
+//     --text-muted: #8a9199;
+
+
+//     --bg-primary: #ffffff;
+//     --bg-secondary: #f8faf8;
+//     --bg-tertiary: #edf7ef;
+//     --bg-four: #f7f9fc;
+
+
+//     --border: #d9dee7;
+//     --border-primary: #31945a;
+//     --border-focus: #299456;
+
+
+//     --input-bg: #ffffff;
+//     --input-border: #d9dee7;
+//     --input-border-focus: #299456;
+//     --input-focus-shadow: 0 0 0 3px rgba(41, 148, 86, 0.1);
+
+
+//     --button-bg: #299555;
+//     --button-hover: #238548;
+//     --button-text: #ffffff;
+//     --button-border: #abe3c2;
+//     --button-shadow: 0 6px 15px #ddf4e7;
+
+
+//     --success: #16a34a;
+//     --error: #dc2626;
+//     --warning: #f59e0b;
+
+//     --danger-border: #fecaca;
+//     --danger-bg: #fff7f7;
+//     --danger-icon-bg: #fee2e2;
+//     --danger-text: #dc2626;
+
+
+//     --gradient-one: #238548;
+//     --gradient-two: #4caf72;
+//     --box-shadow: 0 5px 20px rgba(15, 40, 70, 0.035);
+
+//     --contact-border: var(--border-color, #e5e7eb);
+
+//     --banner-overlay: linear-gradient(to right,
+//             rgba(255, 255, 255, 0.95) 20%,
+//             rgba(255, 255, 255, 0.4) 60%,
+//             transparent 100%);
+
+
+// }
+:root {
     --font-primary: "Poppins", sans-serif;
 
+    /* Vibrant Jade & Electric Mint */
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-light: #d1fae5;
+    --primary-soft: #ecfdf5;
 
-    --primary: #29864e;
-    --primary-hover: #238548;
-    --primary-light: #e7fbf0;
-    --primary-soft: #f1faf5;
+    /* Ultra-Sharp Slate Typography (No dull greys) */
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
 
-
-    --text-primary: #162131;
-    --text-secondary: #6b7280;
-    --text-muted: #8a9199;
-
-
+    /* Pure Alabaster & Cool Titanium Surfaces */
     --bg-primary: #ffffff;
-    --bg-secondary: #f8faf8;
-    --bg-tertiary: #edf7ef;
-    --bg-four: #f7f9fc;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f0fdf4;
+    --bg-four: #f1f5f9;
 
+    /* Crisp Hairline Borders */
+    --border: #e2e8f0;
+    --border-primary: #10b981;
+    --border-focus: #059669;
 
-    --border: #d9dee7;
-    --border-primary: #31945a;
-    --border-focus: #299456;
-
-
+    /* Modern Floating Inputs */
     --input-bg: #ffffff;
-    --input-border: #d9dee7;
-    --input-border-focus: #299456;
-    --input-focus-shadow: 0 0 0 3px rgba(41, 148, 86, 0.1);
+    --input-border: #cbd5e1;
+    --input-border-focus: #059669;
+    --input-focus-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
 
-
-    --button-bg: #299555;
-    --button-hover: #238548;
+    /* Punchy Modern Buttons */
+    --button-bg: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    --button-hover: #047857;
     --button-text: #ffffff;
-    --button-border: #abe3c2;
-    --button-shadow: 0 6px 15px #ddf4e7;
+    --button-border: transparent;
+    --button-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.4);
 
-
-    --success: #16a34a;
-    --error: #dc2626;
+    /* Vibrant Status Colors */
+    --success: #10b981;
+    --error: #ef4444;
     --warning: #f59e0b;
 
+    --danger-border: #fecaca;
+    --danger-bg: #fef2f2;
+    --danger-icon-bg: #fee2e2;
+    --danger-text: #dc2626;
 
-    --gradient-one: #238548;
-    --gradient-two: #4caf72;
-    --box-shadow: 0 5px 20px rgba(15, 40, 70, 0.035);
+    /* Modern Mesh Gradients & Soft Ambient Shadows */
+    --gradient-one: #059669;
+    --gradient-two: #06b6d4;
+    /* Emerald to Teal-Cyan */
+    --box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
 
-    --contact-border: var(--border-color, #e5e7eb);
+    --contact-border: #e2e8f0;
 
     --banner-overlay: linear-gradient(to right,
-            rgba(255, 255, 255, 0.95) 20%,
-            rgba(255, 255, 255, 0.4) 60%,
+            rgba(255, 255, 255, 0.96) 25%,
+            rgba(248, 250, 252, 0.5) 65%,
             transparent 100%);
-
-
 }
 
 
 /* Dark Theme Overrides */
-[data-theme="dark"] {
-    --primary: #2ecc71;
-    --primary-hover: #27ae60;
-    --primary-light: rgba(46, 204, 113, 0.15);
-    --primary-soft: rgba(46, 204, 113, 0.08);
+// [data-theme="dark"] {
+//     --primary: #2ecc71;
+//     --primary-hover: #27ae60;
+//     --primary-light: rgba(46, 204, 113, 0.15);
+//     --primary-soft: rgba(46, 204, 113, 0.08);
 
-    --text-primary: #f1f5f9;
+//     --text-primary: #f1f5f9;
+//     --text-secondary: #94a3b8;
+//     --text-muted: #64748b;
+
+//     --bg-primary: #0f172a;
+//     /* Deep dark background */
+//     --bg-secondary: #1e293b;
+//     /* Slightly lighter card/sidebar bg */
+//     --bg-tertiary: #132f20;
+//     --bg-four: #0f172a;
+
+//     --border: #334155;
+//     --border-primary: #2ecc71;
+//     --border-focus: #2ecc71;
+
+//     --input-bg: #1e293b;
+//     --input-border: #334155;
+//     --input-border-focus: #2ecc71;
+//     --input-focus-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+
+//     --button-bg: #2ecc71;
+//     --button-hover: #27ae60;
+//     --button-text: #0f172a;
+//     --button-border: #27ae60;
+//     --button-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+
+//     --danger-border: #7f1d1d;
+//     --danger-bg: #1e1b1b;
+//     --danger-icon-bg: #450a0a;
+//     --danger-text: #f87171;
+
+//     --success: #2ecc71;
+//     --error: #ef4444;
+//     --warning: #f59e0b;
+
+//     --gradient-one: #27ae60;
+//     --gradient-two: #2ecc71;
+//     --box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+//     --contact-border: #334155;
+
+//     --banner-overlay: linear-gradient(to right,
+//             rgba(18, 18, 18, 0.95) 20%,
+//             rgba(18, 18, 18, 0.5) 60%,
+//             rgba(18, 18, 18, 0.15) 100%);
+// }
+
+[data-theme="dark"] {
+    --font-primary: "Poppins", sans-serif;
+
+    /* Electric Neon Emerald - High Tech Vibe */
+    --primary: #00f59b;
+    --primary-hover: #00d687;
+    --primary-light: rgba(0, 245, 155, 0.12);
+    --primary-soft: rgba(0, 245, 155, 0.06);
+
+    /* Crisp Futuristic Typography */
+    --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
 
-    --bg-primary: #0f172a;
-    /* Deep dark background */
-    --bg-secondary: #1e293b;
-    /* Slightly lighter card/sidebar bg */
-    --bg-tertiary: #132f20;
-    --bg-four: #0f172a;
+    /* Deep Space Obsidian Backgrounds */
+    --bg-primary: #090d16;
+    /* Main dark canvas */
+    --bg-secondary: #111827;
+    /* Cards & elevated surfaces */
+    --bg-tertiary: #16222f;
+    /* Subtle tinted sections */
+    --bg-four: #1e293b;
+    /* Hover states / Modals */
 
-    --border: #334155;
-    --border-primary: #2ecc71;
-    --border-focus: #2ecc71;
+    /* Glassmorphic & Subtle Glow Borders */
+    --border: rgba(255, 255, 255, 0.08);
+    --border-primary: rgba(0, 245, 155, 0.4);
+    --border-focus: #00f59b;
 
-    --input-bg: #1e293b;
-    --input-border: #334155;
-    --input-border-focus: #2ecc71;
-    --input-focus-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+    /* Sleek Dark Inputs */
+    --input-bg: rgba(15, 23, 42, 0.6);
+    --input-border: rgba(255, 255, 255, 0.12);
+    --input-border-focus: #00f59b;
+    --input-focus-shadow: 0 0 0 4px rgba(0, 245, 155, 0.15);
 
-    --button-bg: #2ecc71;
-    --button-hover: #27ae60;
-    --button-text: #0f172a;
-    --button-border: #27ae60;
-    --button-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    /* Glowing Next-Gen Buttons */
+    --button-bg: #00f59b;
+    --button-hover: #00d687;
+    --button-text: #041e15;
+    /* Dark text on neon button for high contrast */
+    --button-border: rgba(0, 245, 155, 0.5);
+    --button-shadow: 0 0 25px rgba(0, 245, 155, 0.35);
 
-    --success: #2ecc71;
-    --error: #ef4444;
-    --warning: #f59e0b;
+    /* Semantic Status Colors */
+    --success: #10b981;
+    --error: #ff4d4d;
+    --warning: #fbbf24;
 
-    --gradient-one: #27ae60;
-    --gradient-two: #2ecc71;
-    --box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-    --contact-border: #334155;
+    --danger-border: rgba(255, 77, 77, 0.3);
+    --danger-bg: rgba(255, 77, 77, 0.08);
+    --danger-icon-bg: rgba(255, 77, 77, 0.15);
+    --danger-text: #ff6b6b;
+
+    /* Cyber Gradients & Shadows */
+    --gradient-one: #00f59b;
+    --gradient-two: #00b8ff;
+    /* Mint to Cyan futuristic blend */
+    --box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+
+    --contact-border: rgba(255, 255, 255, 0.08);
 
     --banner-overlay: linear-gradient(to right,
-            rgba(18, 18, 18, 0.95) 20%,
-            rgba(18, 18, 18, 0.5) 60%,
-            rgba(18, 18, 18, 0.15) 100%);
+            rgba(9, 13, 22, 0.95) 20%,
+            rgba(9, 13, 22, 0.6) 60%,
+            transparent 100%);
 }
 
 

@@ -11,14 +11,19 @@ import {
     CircleCheck,
     Clock3,
     CircleDashed,
+    Eye,
+    Pencil,
+    Trash2,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
 
 import "./VillageProjectList.scss";
-import { getAllProjects } from "../../../api/apiService";
+import { getAllProjects, getDeleteProject } from "../../../api/apiService";
 import Loading from "../../loader/Loading";
 import BackButton from "../../reuseableCopmonent/BackButton/BackButton";
+import ConfirmModal from "../../reuseableCopmonent/ConfirmModal/ConfirmModal";
+import { useAlert } from "../../../contextApi/AlertContext";
 
 
 const VillageProjectList = () => {
@@ -28,10 +33,16 @@ const VillageProjectList = () => {
     const [statusFilter, setStatusFilter] = useState("ALL");
     const [loading, setLoading] = useState(false);
     const [project, setProject] = useState([]);
+    const [deleteLoading, setDeleteLoading] = useState(null);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [selectedProjectId, setSelectedProjectId] = useState(null);
+
 
     useEffect(() => {
         fetchProject();
     }, []);
+
+    const { showAlert } = useAlert();
 
     const fetchProject = async () => {
         try {
@@ -57,15 +68,6 @@ const VillageProjectList = () => {
             month: "short",
             year: "numeric",
         });
-    };
-
-
-    const formatBudget = (budget) => {
-        return new Intl.NumberFormat("en-IN", {
-            style: "currency",
-            currency: "INR",
-            maximumFractionDigits: 0,
-        }).format(budget);
     };
 
 
@@ -102,6 +104,44 @@ const VillageProjectList = () => {
         return matchesSearch && matchesStatus;
     });
 
+    const handleDeleteProject = async (id) => {
+        if (!id) return;
+        try {
+
+            setDeleteLoading(id);
+            const resp = await getDeleteProject(id);
+
+            if (resp?.status === 200) {
+
+                showAlert({
+                    message: "Project deleted successfully!",
+                    duration: 3000,
+                    severity: "success",
+                    variant: "filled",
+                });
+                setShowDeleteModal(false);
+                setSelectedProjectId(null);
+                fetchProject();
+
+            }
+
+        } catch (error) {
+            showAlert({
+                message: error?.response?.data?.msg || "Something wents wrong",
+                duration: 3000,
+                severity: "error",
+                variant: "filled",
+            });
+
+        } finally {
+
+            setDeleteLoading(null);
+            setShowDeleteModal(false);
+            setSelectedProjectId(null);
+
+        }
+    };
+
     return (
         <div className="village-project-list">
 
@@ -131,7 +171,7 @@ const VillageProjectList = () => {
 
                         </div>
 
-                        <BackButton path={"/project"}/>
+                        <BackButton path={"/project"} />
 
                     </section>
 
@@ -296,19 +336,45 @@ const VillageProjectList = () => {
 
                                     </div>
 
-                                    <button
-                                        className="village-project-list__view-btn"
-                                        onClick={() =>
-                                            navigate(
-                                                `/project/details/${project?.id}`
-                                            )
-                                        }
-                                    >
-                                        View Project
+                                    <div className="news-card-footer">
+                                        <button
+                                            type="button"
+                                            className="news-view-btn"
+                                            title="View News"
+                                            onClick={() =>
+                                                navigate(
+                                                    `/project/details/${project?.id}`
+                                                )
+                                            }
+                                        >
+                                            <Eye size={16} />
+                                            View Details
+                                        </button>
 
-                                        <ArrowRight size={17} />
+                                        <div className="news-card-actions">
+                                            <button
+                                                type="button"
+                                                className="news-action-btn news-edit-btn"
+                                                title="Edit News"
+                                            // aria-label={`Edit ${item.title}`}
+                                            >
+                                                <Pencil size={16} />
+                                            </button>
 
-                                    </button>
+                                            <button
+                                                type="button"
+                                                className="news-action-btn news-delete-btn"
+                                                title="Delete News"
+                                                onClick={() => {
+                                                    setShowDeleteModal(true);
+                                                    setSelectedProjectId(project?.id);
+                                                }}
+                                            // aria-label={`Delete ${item.title}`}
+                                            >
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </div>
+                                    </div>
 
                                 </article>
 
@@ -347,6 +413,22 @@ const VillageProjectList = () => {
                 </div>
             }
 
+
+            <ConfirmModal
+                isOpen={showDeleteModal}
+                onClose={() => {
+                    setShowDeleteModal(false);
+                    setSelectedProjectId(null);
+                }}
+                onConfirm={() => handleDeleteProject(selectedProjectId)}
+                title="Delete Project?"
+                message="Are you sure you want to remove your project? All your project information will be removed and this action cannot be undone."
+                confirmText="Yes, Delete project"
+                cancelText="Cancel"
+                loading={deleteLoading === selectedProjectId}
+                loadingText="Deleting..."
+                icon={Trash2}
+            />
         </div>
     );
 };

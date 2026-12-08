@@ -112,7 +112,7 @@ const Dashboard = () => {
           <div className="dashboard-card profile-card">
             <div className="card-header">
               <h3>My Profile</h3>
-              <Link to="/home/profile/edit" className="edit-btn">
+              <Link to="/profile/edit" className="edit-btn">
                 <Pencil size={14} /> Edit Profile
               </Link>
             </div>

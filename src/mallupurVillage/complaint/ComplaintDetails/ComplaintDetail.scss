@@ -5,8 +5,6 @@
   background: var(--bg-secondary);
 }
 
-/* ================= HEADER ================= */
-
 .details-header {
   background: var(--bg-primary);
   border: 1px solid var(--border);
@@ -64,7 +62,6 @@
   font-size: 14px;
 }
 
-/* ================= STATUS BADGE ================= */
 
 .status-badge {
   display: flex;
@@ -128,7 +125,7 @@
 /* ================= CARD ================= */
 
 .details-card {
-  background: white;
+  background: var(--bg-primary);
   border-radius: 22px;
   border: 1px solid var(--border);
   padding: 28px;

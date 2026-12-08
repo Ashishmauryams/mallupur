@@ -88,12 +88,6 @@ export const getDeleteOne = () => {
   return axiosInstance.delete(API_URL.USER.DELETE_ONE);
 }
 
-// export const getUpdateUser = (formData) => {
-//   return axiosInstance.put(
-//     API_URL.USER.UPDATE_USER,
-//     formData
-//   );
-// }
 
 export const getUpdateUser = (formData) => {
   return axiosInstance.put(
@@ -183,10 +177,85 @@ export const getTotalNumber = () => {
 
 // ==================== AI CHAT ====================
 
-
-export const getAIChatAsk = (data) => {
+export const getAIChatAsk = (promptText) => {
   return axiosInstance.post(
     API_URL.AICHAT.GET_ASK_AI,
+    null,
+    {
+      params: {
+        prompt: promptText,
+      },
+    }
+  );
+};
+
+// ---------------NOtification------------>
+
+export const getNotifications = () => {
+  return axiosInstance.get(
+    API_URL.NOTIFICATION.GET_NOTIFICATION
+  );
+}
+
+export const getUnreadCount = () => {
+  return axiosInstance.get(
+    API_URL.NOTIFICATION.GET_UNREAD_COUNT
+  );
+}
+
+export const getMarkAsRead = (id) => {
+  return axiosInstance.patch(
+    API_URL.NOTIFICATION.MARK_AS_READ(id)
+  );
+}
+
+export const getMarkAllAsRead = () => {
+  return axiosInstance.patch(
+    API_URL.NOTIFICATION.MARK_ALL_READ
+  );
+}
+//<-----------------News------------------>
+
+// export const getCreateNews = (formData) => {
+//   return axiosInstance.post(
+//     API_URL.NEWS.GET_CREATE_NEWS,
+//     formData
+//   );
+// }
+
+export const getCreateNews = (formData) => {
+  return axiosInstance.post(
+    "/v1/news/admin/news",
+    formData,
+    {
+      headers: {
+        "Content-Type": undefined,
+      },
+    }
+  );
+};
+
+export const getAllNews = () => {
+  return axiosInstance.get(
+    API_URL.NEWS.GET_ALL_NEWS
+  );
+}
+
+export const getNewsOneByAdmin = () => {
+  return axiosInstance.get(
+    API_URL.NEWS.GET_NEWS_BY_ID
+  );
+}
+
+export const getUpdateNews = (id, data) => {
+  return axiosInstance.put(
+    API_URL.NEWS.UPDATE_NEWS(id),
     data
+  );
+}
+
+export const getDeleteNews = (id) => {
+  return axiosInstance.delete(
+    API_URL.NEWS.DELETE_NEWS(id)
   );
 }

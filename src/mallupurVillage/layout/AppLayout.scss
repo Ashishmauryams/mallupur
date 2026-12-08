@@ -23,7 +23,7 @@ body {
         justify-content: space-between;
         padding: 0 20px;
         background: var(--bg-primary);
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--border);
         z-index: 100;
     }
 
@@ -91,6 +91,7 @@ body {
             .app-main {
                 flex: 1 0 auto; // Content ko push karega taaki footer niche jaye
                 padding: 24px;
+                background-color: var(--bg-secondary);
             }
         }
     }

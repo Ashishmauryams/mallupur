@@ -29,7 +29,11 @@ const UserList = lazy(() => import('../mallupurVillage/user/UserList.jsx'));
 const UserDetails = lazy(() => import('../mallupurVillage/user/UserDetail/UserDetails.jsx'));
 const NotFoundGlobal = lazy(() => import('../mallupurVillage/NotFoundGlobal/NotFoundGlobal.jsx'));
 const ImpLink = lazy(() => import('../mallupurVillage/importantLink/ImpLink.jsx'));
-const Dashboard = lazy(()=>import('../mallupurVillage/dashboard/Dashboard.jsx'))
+const Dashboard = lazy(() => import('../mallupurVillage/dashboard/Dashboard.jsx'));
+const NewsPage = lazy(() => import('../mallupurVillage/NewsPage/NewsPage.jsx'));
+const CreateNews = lazy(() => import('../mallupurVillage/NewsPage/CreateNews.jsx'));
+const AiUsageDashboard = lazy(() => import('../mallupurVillage/AiUsageDashboard/AiUsageDashboard.jsx'));
+
 
 
 const AppRoutes = () => {
@@ -55,8 +59,8 @@ const AppRoutes = () => {
                             <Route path="/services/complaint/create" element={<RegisterComplaint />} />
                             <Route path="/services/complaint/my" element={<ComplaintList />} />
                             <Route path="/services/complaint/details/:id" element={<ComplaintDetails />} />
-                            <Route path="/home/profile" element={<Profile />} />
-                            <Route path="/home/profile/edit" element={<EditProfile />} />
+                            <Route path="/profile" element={<Profile />} />
+                            <Route path="/profile/edit" element={<EditProfile />} />
 
                             <Route path="/project/create" element={role === "ADMIN" && <CreateVillageProject />} />
                             <Route path="/project" element={<VillageProjects />} />
@@ -67,8 +71,14 @@ const AppRoutes = () => {
                             <Route path="/users" element={role === "ADMIN" && <UserList />} />
                             <Route path="/users/details/:id" element={role === "ADMIN" && <UserDetails />} />
 
+                            <Route path="/aiDashboard" element={role === "ADMIN" && <AiUsageDashboard />} />
+
 
                             <Route path="/schemes/links" element={<ImpLink />} />
+
+
+                            <Route path="/news" element={<NewsPage />} />
+                            <Route path="/news/create" element={<CreateNews />} />
 
 
                             <Route path="/about" element={<AboutVillage />} />

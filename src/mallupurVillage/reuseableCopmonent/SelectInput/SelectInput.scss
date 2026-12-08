@@ -6,7 +6,7 @@
   label {
     margin-bottom: 8px;
 
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--text-primary);
 
@@ -23,12 +23,12 @@
     box-sizing: border-box;
 
     font-family: inherit;
-    font-size: 16px;
+    font-size: 14px;
     color: var(--text-primary);
 
-    background: var(--bg-primary);
+    background: var(--input-bg);
 
-    border: 1px solid #d9dee7;
+    border: 1px solid var(--input-border);
     border-radius: 9px;
 
     outline: none;
