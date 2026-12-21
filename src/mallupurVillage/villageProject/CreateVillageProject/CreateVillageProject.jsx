@@ -14,11 +14,12 @@ import Input from "../../reuseableCopmonent/Input";
 import TextAreaInput from "../../reuseableCopmonent/TextAreaInput/TextAreaInput";
 import SelectInput from "../../reuseableCopmonent/SelectInput/SelectInput";
 import { categoryOptions, status } from './option.js';
-import { getCreateProject, getUpdateProject } from "../../../api/apiService.js";
+import { getCreateProject, getProjectDetailById, getUpdateProject } from "../../../api/apiService.js";
 import { useAlert } from "../../../contextApi/AlertContext.jsx";
 import { useLocation, useNavigate, useParams } from "react-router";
 import Loader from "../../reuseableCopmonent/loader/Loader.jsx";
 import BackButton from "../../reuseableCopmonent/BackButton/BackButton.jsx";
+import DynamicLoader from "../../reuseableCopmonent/DynamicLoader/DynamicLoader.jsx";
 
 
 const CreateVillageProject = () => {
@@ -37,32 +38,49 @@ const CreateVillageProject = () => {
     const [error, setError] = useState({});
     const [loading, setLoading] = useState(false);
 
+
     const { showAlert } = useAlert();
     const navigate = useNavigate();
-
     const { id } = useParams();
     const isEditMode = Boolean(id);
-    const location = useLocation();
-    const project = location?.state?.project;
+
 
 
     useEffect(() => {
-        if (!id) return;
-        if (project) {
-            setFormData({
-                title: project?.title || "",
-                description: project?.description || "",
-                category: project?.category || "",
-                budget: project?.budget || "",
-                startDate: project?.startDate || "",
-                expectedEndDate: project?.expectedEndDate || "",
-                status: project?.status || "",
-                progress: project?.progress || 0,
-                location: project?.location || "",
-            });
+        if (isEditMode) {
+            fetchProjectById();
         }
-    }, [project]);
+    }, [id]);
 
+    const fetchProjectById = async () => {
+        try {
+            setLoading(true);
+
+            const resp = await getProjectDetailById(id);
+            if (resp?.status === 200) {
+                const project = resp?.data;
+                setFormData({
+                    title: project?.title || "",
+                    description: project?.description || "",
+                    category: project?.category || "",
+                    budget: project?.budget || "",
+                    startDate: project?.startDate || "",
+                    expectedEndDate: project?.expectedEndDate || "",
+                    status: project?.status || "",
+                    progress: project?.progress || 0,
+                    location: project?.location || "",
+                });
+            }
+        } catch (err) {
+            showAlert({
+                message: "Unable to fetch news details",
+                severity: "error",
+                duration: 3000,
+            });
+        } finally {
+            setLoading(false);
+        }
+    }
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -176,8 +194,8 @@ const CreateVillageProject = () => {
         } catch (err) {
             showAlert({
                 severity: "error",
-                message: err?.response?.data ||
-                    err?.response?.data?.message ||
+                message: err?.msg ||
+                    err?.data?.msg ||
                     "something went wrong",
                 duration: 3000,
                 variant: "filled"
@@ -230,205 +248,207 @@ const CreateVillageProject = () => {
 
 
             <div className="create-village-project__card">
-
-                <form onSubmit={handleSubmit}>
-
-
-                    <div className="create-village-project__section">
-                        <div className="create-village-project__section-title">
-                            <FileText size={20} />
-                            <div>
-                                <h2>Project Information</h2>
-                                <span>
-                                    Enter basic information about the project
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="create-village-project__grid">
-
-                            <div className=" create-village-project__field--full">
-                                <Input
-                                    label="Project Title"
-                                    name="title"
-                                    placeholder="Enter project title"
-                                    type="text"
-                                    value={formData.title}
-                                    onChange={handleChange}
-                                    error={error.title}
-                                />
-                            </div>
-
-                            <div className=" create-village-project__field--full">
-                                <TextAreaInput
-                                    label="Description"
-                                    name="description"
-                                    value={formData.description}
-                                    onChange={handleChange}
-                                    placeholder="Describe the village project..."
-                                    rows={5}
-                                    error={error.description}
-                                />
-                            </div>
-
-                            <SelectInput
-                                label="Category"
-                                name="category"
-                                value={formData.category}
-                                onChange={handleChange}
-                                options={categoryOptions}
-                                placeholder="Select Category"
-                                error={error?.category}
-                            />
-
-                            <Input
-                                label="Budget"
-                                name="budget"
-                                placeholder="Enter budget"
-                                type="number"
-                                value={formData.budget}
-                                onChange={handleChange}
-                                error={error.budget}
-                            />
-
-                        </div>
-                    </div>
-
-                    <div className="create-village-project__section">
-
-                        <div className="create-village-project__section-title">
-                            <CalendarDays size={20} />
-
-                            <div>
-                                <h2>Project Timeline</h2>
-                                <span>
-                                    Set the project start and expected completion date
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="create-village-project__grid">
-                            <Input
-                                label="Start Date"
-                                name="startDate"
-                                type="date"
-                                value={formData.startDate}
-                                onChange={handleChange}
-                                error={error.startDate}
-                            />
-
-                            <Input
-                                label="Expected End Date"
-                                name="expectedEndDate"
-                                //placeholder="Enter budget"
-                                type="date"
-                                value={formData.expectedEndDate}
-                                onChange={handleChange}
-                                error={error.expectedEndDate}
-                            />
-
-                        </div>
-                    </div>
+                <div style={{ position: "relative", width: "100%", minHeight: "220px" }}>
+                    <DynamicLoader loading={loading} size={50} color="#059669" blur={0} />
+                    <form onSubmit={handleSubmit}>
 
 
-                    <div className="create-village-project__section">
-
-                        <div className="create-village-project__section-title">
-                            <Activity size={20} />
-
-                            <div>
-                                <h2>Project Status</h2>
-                                <span>
-                                    Set the current state and progress
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="create-village-project__grid">
-                            <SelectInput
-                                label="Status"
-                                name="status"
-                                value={formData.status}
-                                onChange={handleChange}
-                                options={status}
-                                placeholder="Select status"
-
-                                error={error?.status}
-                            />
-
-                            <div className="create-village-project__field">
-                                <label htmlFor="progress">
-                                    Progress
-                                    <strong>{formData.progress}%</strong>
-                                </label>
-
-                                <input
-                                    className="create-village-project__range"
-                                    id="progress"
-                                    type="range"
-                                    name="progress"
-                                    min="0"
-                                    max="100"
-                                    value={formData.progress}
-                                    onChange={handleChange}
-                                />
-
-                                <div className="create-village-project__progress-info">
-                                    <span>0%</span>
-                                    <span>100%</span>
+                        <div className="create-village-project__section">
+                            <div className="create-village-project__section-title">
+                                <FileText size={20} />
+                                <div>
+                                    <h2>Project Information</h2>
+                                    <span>
+                                        Enter basic information about the project
+                                    </span>
                                 </div>
                             </div>
 
-                        </div>
-                    </div>
+                            <div className="create-village-project__grid">
 
-                    <div className="create-village-project__section">
+                                <div className=" create-village-project__field--full">
+                                    <Input
+                                        label="Project Title"
+                                        name="title"
+                                        placeholder="Enter project title"
+                                        type="text"
+                                        value={formData.title}
+                                        onChange={handleChange}
+                                        error={error.title}
+                                    />
+                                </div>
 
-                        <div className="create-village-project__section-title">
-                            <MapPin size={20} />
+                                <div className=" create-village-project__field--full">
+                                    <TextAreaInput
+                                        label="Description"
+                                        name="description"
+                                        value={formData.description}
+                                        onChange={handleChange}
+                                        placeholder="Describe the village project..."
+                                        rows={5}
+                                        error={error.description}
+                                    />
+                                </div>
 
-                            <div>
-                                <h2>Project Location</h2>
-                                <span>
-                                    Enter the location where the work will take place
-                                </span>
+                                <SelectInput
+                                    label="Category"
+                                    name="category"
+                                    value={formData.category}
+                                    onChange={handleChange}
+                                    options={categoryOptions}
+                                    placeholder="Select Category"
+                                    error={error?.category}
+                                />
+
+                                <Input
+                                    label="Budget"
+                                    name="budget"
+                                    placeholder="Enter budget"
+                                    type="number"
+                                    value={formData.budget}
+                                    onChange={handleChange}
+                                    error={error.budget}
+                                />
+
                             </div>
                         </div>
-                        <Input
-                            label="Location"
-                            name="location"
-                            placeholder="e.g. Mallupur Village"
-                            type="text"
-                            value={formData.location}
-                            onChange={handleChange}
-                            error={error.location}
-                        />
 
-                    </div>
+                        <div className="create-village-project__section">
+
+                            <div className="create-village-project__section-title">
+                                <CalendarDays size={20} />
+
+                                <div>
+                                    <h2>Project Timeline</h2>
+                                    <span>
+                                        Set the project start and expected completion date
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="create-village-project__grid">
+                                <Input
+                                    label="Start Date"
+                                    name="startDate"
+                                    type="date"
+                                    value={formData.startDate}
+                                    onChange={handleChange}
+                                    error={error.startDate}
+                                />
+
+                                <Input
+                                    label="Expected End Date"
+                                    name="expectedEndDate"
+                                    //placeholder="Enter budget"
+                                    type="date"
+                                    value={formData.expectedEndDate}
+                                    onChange={handleChange}
+                                    error={error.expectedEndDate}
+                                />
+
+                            </div>
+                        </div>
 
 
-                    <div className="create-village-project__actions">
+                        <div className="create-village-project__section">
 
-                        <button
-                            type="button"
-                            className="create-village-project__reset"
-                            onClick={handleReset}
-                        >
-                            <RotateCcw size={18} />
-                            Reset
-                        </button>
+                            <div className="create-village-project__section-title">
+                                <Activity size={20} />
 
-                        <button
-                            type="submit"
-                            className="create-village-project__submit"
-                            disabled={loading}
-                        >
-                            {loading ? <Loader /> : isEditMode ? "Update Project" : "Create Project"}
-                        </button>
+                                <div>
+                                    <h2>Project Status</h2>
+                                    <span>
+                                        Set the current state and progress
+                                    </span>
+                                </div>
+                            </div>
 
-                    </div>
+                            <div className="create-village-project__grid">
+                                <SelectInput
+                                    label="Status"
+                                    name="status"
+                                    value={formData.status}
+                                    onChange={handleChange}
+                                    options={status}
+                                    placeholder="Select status"
 
-                </form>
+                                    error={error?.status}
+                                />
+
+                                <div className="create-village-project__field">
+                                    <label htmlFor="progress">
+                                        Progress
+                                        <strong>{formData.progress}%</strong>
+                                    </label>
+
+                                    <input
+                                        className="create-village-project__range"
+                                        id="progress"
+                                        type="range"
+                                        name="progress"
+                                        min="0"
+                                        max="100"
+                                        value={formData.progress}
+                                        onChange={handleChange}
+                                    />
+
+                                    <div className="create-village-project__progress-info">
+                                        <span>0%</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div className="create-village-project__section">
+
+                            <div className="create-village-project__section-title">
+                                <MapPin size={20} />
+
+                                <div>
+                                    <h2>Project Location</h2>
+                                    <span>
+                                        Enter the location where the work will take place
+                                    </span>
+                                </div>
+                            </div>
+                            <Input
+                                label="Location"
+                                name="location"
+                                placeholder="e.g. Mallupur Village"
+                                type="text"
+                                value={formData.location}
+                                onChange={handleChange}
+                                error={error.location}
+                            />
+
+                        </div>
+
+
+                        <div className="create-village-project__actions">
+
+                            <button
+                                type="button"
+                                className="create-village-project__reset"
+                                onClick={handleReset}
+                            >
+                                <RotateCcw size={18} />
+                                Reset
+                            </button>
+
+                            <button
+                                type="submit"
+                                className="create-village-project__submit"
+                                disabled={loading}
+                            >
+                                {loading ? <Loader /> : isEditMode ? "Update Project" : "Create Project"}
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
 
             </div>
         </div>

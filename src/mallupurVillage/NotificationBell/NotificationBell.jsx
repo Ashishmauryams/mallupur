@@ -1,4 +1,4 @@
-// src/components/NotificationBell.jsx
+
 import React, { useState, useEffect, useRef } from 'react';
 import './NotificationBell.scss'; // ya CSS
 import { getMarkAllAsRead, getMarkAsRead, getNotifications, getUnreadCount } from '../../api/apiService';

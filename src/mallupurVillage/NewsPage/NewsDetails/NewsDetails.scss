@@ -1,0 +1,419 @@
+.news-details-page {
+    font-family: var(--font-primary);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+
+    .news-container {
+        margin: 0 auto;
+    }
+
+    .top-nav-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+
+        // .back-btn {
+        //     display: inline-flex;
+        //     align-items: center;
+        //     gap: 0.5rem;
+        //     background-color: var(--bg-primary);
+        //     color: var(--text-primary);
+        //     border: 1px solid var(--border);
+        //     padding: 0.6rem 1.1rem;
+        //     border-radius: 10px;
+        //     font-family: var(--font-primary);
+        //     font-size: 0.9rem;
+        //     font-weight: 500;
+        //     cursor: pointer;
+        //     transition: all 0.2s ease;
+
+        //     &:hover {
+        //         border-color: var(--border-primary);
+        //         color: var(--primary);
+        //         background-color: var(--primary-soft);
+        //         transform: translateX(-2px);
+        //     }
+        // }
+
+        .article-id-tag {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background-color: var(--bg-four);
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+        }
+    }
+
+    /* मुख्य आर्टिकल कार्ड */
+    .article-card {
+        background-color: var(--bg-primary);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+        padding: 2.5rem;
+
+        @media (max-width: 768px) {
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+
+        @media (max-width: 480px) {
+            padding: 1.25rem;
+        }
+    }
+
+    /* आर्टिकल हेडर */
+    .article-header {
+        margin-bottom: 1.75rem;
+
+        .meta-top {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+
+            .category-badge {
+                background-color: var(--primary-light);
+                color: var(--primary-hover);
+                border: 1px solid var(--border-primary);
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                padding: 0.35rem 0.9rem;
+                border-radius: 999px;
+            }
+
+            .read-time {
+                font-size: 0.85rem;
+                color: var(--text-secondary);
+                font-weight: 500;
+            }
+        }
+
+        .article-title {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.38;
+            color: var(--text-primary);
+            margin: 0 0 1.25rem;
+
+            @media (max-width: 768px) {
+                font-size: 1.55rem;
+            }
+
+            @media (max-width: 480px) {
+                font-size: 1.35rem;
+            }
+        }
+
+        .meta-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+
+            .source-info {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+                font-weight: 500;
+
+                .dot {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background-color: var(--success);
+                    display: inline-block;
+                }
+            }
+
+            .share-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                background-color: var(--bg-four);
+                color: var(--text-primary);
+                border: 1px solid var(--border);
+                padding: 0.45rem 0.95rem;
+                border-radius: 8px;
+                font-family: var(--font-primary);
+                font-size: 0.825rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background-color: var(--primary-soft);
+                    border-color: var(--border-primary);
+                    color: var(--primary);
+                }
+
+                &.copied {
+                    background-color: var(--primary-light);
+                    border-color: var(--primary);
+                    color: var(--primary-hover);
+                }
+            }
+        }
+    }
+
+    /* आर्टिकल इमेज */
+    .article-media {
+        margin: 0 0 2rem;
+
+        .image-wrapper {
+            width: 100%;
+            max-height: 460px;
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: var(--bg-four);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                max-height: 460px;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.4s ease;
+
+                &:hover {
+                    transform: scale(1.015);
+                }
+            }
+        }
+    }
+
+    /* आर्टिकल बॉडी (Description) */
+    .article-body {
+        color: var(--text-primary);
+        font-size: 1.08rem;
+        line-height: 1.85;
+
+        @media (max-width: 768px) {
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        p {
+            margin: 0 0 1.35rem;
+            color: var(--text-secondary);
+
+            &.lead-paragraph {
+                color: var(--text-primary);
+                font-weight: 500;
+                font-size: 1.15rem;
+                padding-left: 1rem;
+                border-left: 4px solid var(--primary);
+                background-color: var(--bg-tertiary);
+                padding: 1rem 1.25rem;
+                border-radius: 0 10px 10px 0;
+
+                @media (max-width: 768px) {
+                    font-size: 1.05rem;
+                    padding: 0.85rem 1rem;
+                }
+            }
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    /* आर्टिकल फुटर और सोर्स बटन */
+    .article-footer {
+        margin-top: 2.25rem;
+
+        .footer-divider {
+            height: 1px;
+            background-color: var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            background-color: var(--bg-secondary);
+            padding: 1.25rem 1.5rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+
+            .source-note {
+                font-size: 0.9rem;
+                color: var(--text-secondary);
+                flex: 1;
+                min-width: 220px;
+            }
+
+            .source-cta-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.6rem;
+                background: var(--button-bg);
+                color: var(--button-text);
+                border: 1px solid var(--button-border);
+                box-shadow: var(--button-shadow);
+                padding: 0.75rem 1.4rem;
+                border-radius: 10px;
+                font-size: 0.925rem;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.25s ease;
+
+                &:hover {
+                    background: var(--button-hover);
+                    transform: translateY(-2px);
+                }
+
+                @media (max-width: 576px) {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    /* एरर / डेटा न मिलने पर कार्ड */
+    .not-found-card {
+        background-color: var(--bg-primary);
+        border: 1px solid var(--danger-border);
+        border-radius: 18px;
+        padding: 3.5rem 2rem;
+        text-align: center;
+        box-shadow: var(--box-shadow);
+
+        .not-found-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            background-color: var(--danger-icon-bg);
+            color: var(--danger-text);
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h2 {
+            color: var(--text-primary);
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin: 0 0 1.75rem;
+        }
+
+        .btn-primary {
+            background: var(--button-bg);
+            color: var(--button-text);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-family: var(--font-primary);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--button-shadow);
+
+            &:hover {
+                background: var(--button-hover);
+            }
+        }
+    }
+
+    /* लोडिंग स्केलेटन */
+    .skeleton-wrapper {
+        .skeleton-btn {
+            width: 130px;
+            height: 38px;
+            background-color: var(--bg-four);
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .skeleton-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+
+            .skeleton-badge,
+            .skeleton-title,
+            .skeleton-image,
+            .skeleton-text {
+                background-color: var(--bg-four);
+                border-radius: 8px;
+                margin-bottom: 1rem;
+                animation: pulse 1.5s infinite ease-in-out;
+            }
+
+            .skeleton-badge {
+                width: 90px;
+                height: 26px;
+                border-radius: 999px;
+            }
+
+            .skeleton-title {
+                width: 90%;
+                height: 32px;
+
+                &.short {
+                    width: 60%;
+                    margin-bottom: 1.75rem;
+                }
+            }
+
+            .skeleton-image {
+                width: 100%;
+                height: 340px;
+                border-radius: 14px;
+                margin-bottom: 1.75rem;
+            }
+
+            .skeleton-text {
+                width: 100%;
+                height: 18px;
+
+                &.short {
+                    width: 75%;
+                }
+            }
+        }
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}

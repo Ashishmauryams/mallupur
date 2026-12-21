@@ -5,24 +5,36 @@ import {
     BookOpenCheck,
     ArrowRight,
     MessageSquareWarning,
+    Pencil,
+    Trash2,
 } from "lucide-react";
 
 import "./ComplaintList.scss";
-import { getComplaintDetails } from "../../../api/apiService";
+import { getComplaintDetails, getDeleteComplaint } from "../../../api/apiService";
 import BackButton from "../../reuseableCopmonent/BackButton/BackButton";
+import ConfirmModal from "../../reuseableCopmonent/ConfirmModal/ConfirmModal";
+import { useAlert } from "../../../contextApi/AlertContext";
+import { useAuth } from "../../../contextApi/AuthContext";
 
 const ComplaintList = () => {
-    const navigate = useNavigate();
 
     const [complaints, setComplaints] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [deleteLoading, setDeleteLoading] = useState(null);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [selectedUserId, setSelectedUserId] = useState(null);
+
+    const navigate = useNavigate();
+    const { showAlert } = useAlert();
+    const { user } = useAuth();
+    const role = user?.role;
 
     useEffect(() => {
         fetchComplaints();
     }, []);
 
-    // Fetch complaints from API
+
     const fetchComplaints = async () => {
         try {
             setLoading(true);
@@ -45,7 +57,7 @@ const ComplaintList = () => {
         }
     };
 
-    // Format category name
+
     const getCategoryName = (category) => {
         if (!category) return "General";
 
@@ -102,6 +114,52 @@ const ComplaintList = () => {
             </div>
         );
     }
+
+    const handleDeleteClick = (id) => {
+        setSelectedUserId(id);
+        setShowDeleteModal(true);
+    };
+
+    const handleDelete = async (id) => {
+
+        try {
+
+            setDeleteLoading(id);
+            const resp = await getDeleteComplaint(id);
+
+            if (resp?.status === 200) {
+
+                showAlert({
+                    message: "Complaint deleted successfully!",
+                    duration: 3000,
+                    severity: "success",
+                    variant: "filled",
+                });
+                setShowDeleteModal(false);
+                setSelectedUserId(null);
+
+                setComplaints((prev) =>
+                    prev.filter((complaint) => complaint?.id !== id)
+                );
+
+            }
+
+        } catch (error) {
+
+            showAlert({
+                message: error?.msg || "Something wents wrong",
+                duration: 3000,
+                severity: "error",
+                variant: "filled",
+            });
+            setShowDeleteModal(false);
+
+        } finally {
+
+            setDeleteLoading(null);
+
+        }
+    };
 
     return (
         <div className="complaint-list-page">
@@ -216,9 +274,32 @@ const ComplaintList = () => {
 
                                     {/* View details */}
                                     <div className="complaint-card__footer">
-                                        <span className="complaint-card__footer-note">
+                                        {/* <span className="complaint-card__footer-note">
                                             View full complaint information
-                                        </span>
+                                        </span> */}
+                                        {role === "ADMIN" &&
+                                            <div className="news-card-actions">
+                                                <button
+                                                    type="button"
+                                                    className="news-action-btn news-edit-btn"
+                                                    title="Edit News"
+                                                    aria-label={`Edit ${complaint?.title}`}
+                                                    onClick={() => navigate(`/services/complaint/update/${complaint?.id}`)}
+                                                >
+                                                    <Pencil size={16} />
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    className="news-action-btn news-delete-btn"
+                                                    title="Delete News"
+                                                    aria-label={`Delete ${complaint?.title}`}
+                                                    onClick={() => handleDeleteClick(complaint?.id)}
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            </div>
+                                        }
 
                                         <button
                                             type="button"
@@ -238,6 +319,23 @@ const ComplaintList = () => {
                     </section>
                 )}
             </div>
+
+
+            <ConfirmModal
+                isOpen={showDeleteModal}
+                onClose={() => {
+                    setShowDeleteModal(false);
+                    setSelectedUserId(null);
+                }}
+                onConfirm={() => handleDelete(selectedUserId)}
+                title="Delete Complaint?"
+                message="Are you sure you want to remove this Complaint? All this News information will be removed and this action cannot be undone."
+                confirmText="Yes, Delete Complaint"
+                cancelText="Cancel"
+                loading={deleteLoading === selectedUserId}
+                loadingText="Deleting..."
+                icon={Trash2}
+            />
         </div>
     );
 };

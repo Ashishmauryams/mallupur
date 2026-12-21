@@ -124,18 +124,6 @@ const VillageProjectDetails = () => {
                 <div className="container">
                     <div className="village-project-details__topbar">
                         <BackButton path={-1} />
-
-                        <Button
-                            fontWeight="650"
-                            height="42px"
-                            fontSize="12px"
-                            width="130px"
-                            text={<>Edit Project <Pencil size={17} style={{ marginLeft: "7px" }} /></>}
-                            onClick={() => navigate(
-                                `/project/edit/${project?.id}`, { state: { project } }
-                            )}
-                        />
-
                     </div>
 
 

@@ -9,7 +9,9 @@ const API_URL = {
   COMPLAINT: {
     REGISTER: "/v2/problems/create",
     DETAILS: "/v2/problems/my",
-    DETAILS_BY_ID: (id) => `/v2/problems/${id}`
+    DETAILS_BY_ID: (id) => `/v2/problems/${id}`,
+    GET_UPDATE_BY_ID: (id) => `/v2/problems/update/${id}`,
+    GET_DELETE_COMPAINT_BY_ID: (id) => `/v2/problems/${id}`
   },
 
   USER: {
@@ -36,7 +38,8 @@ const API_URL = {
     GET_TOTAL_NUMBER: "/v1/dashboard/count"
   },
   AICHAT: {
-    GET_ASK_AI: "/ai/ask"
+    GET_ASK_AI: "/ai/ask",
+    GET_AI_SUMARRY: "/v2/village/ai-usage/summary"
   },
   NOTIFICATION: {
     GET_NOTIFICATION: "/v1/notifications",
@@ -46,11 +49,11 @@ const API_URL = {
   },
   NEWS: {
     GET_CREATE_NEWS: "/v1/news/admin/news",
-    GET_ALL_NEWS: "/v1/admin/news",
-    GET_NEWS_BY_ID: (id) => `/v1/admin/news/${id}`,
-    UPDATE_NEWS: (id) => `/v1/admin/news/${id}`,
-    DELETE_NEWS: (id) => `/v1/admin/news/${id}`,
-    GET_NEWS_BY_USER: "/v1/news"
+    GET_ALL_NEWS: "/v1/news/admin/news",
+    GET_NEWS_BY_ID: (id) => `/v1/news/admin/news/${id}`,
+    UPDATE_NEWS: (id) => `/v1/news/admin/news/${id}`,
+    DELETE_NEWS: (id) => `/v1/news/admin/news/${id}`,
+    GET_NEWS_BY_USER: "/v1/news/news"
   }
 
 };

@@ -33,6 +33,7 @@ const Dashboard = lazy(() => import('../mallupurVillage/dashboard/Dashboard.jsx'
 const NewsPage = lazy(() => import('../mallupurVillage/NewsPage/NewsPage.jsx'));
 const CreateNews = lazy(() => import('../mallupurVillage/NewsPage/CreateNews.jsx'));
 const AiUsageDashboard = lazy(() => import('../mallupurVillage/AiUsageDashboard/AiUsageDashboard.jsx'));
+const NewsDetails = lazy(() => import('../mallupurVillage/NewsPage/NewsDetails/NewsDetails.jsx'));
 
 
 
@@ -55,10 +56,15 @@ const AppRoutes = () => {
                     <Route element={<ProtectedRoute />}>
                         <Route element={<AppLayout />}>
                             <Route path="/home" element={<Dashboard />} />
+
+
                             <Route path="/services/complaint" element={<Complaint />} />
                             <Route path="/services/complaint/create" element={<RegisterComplaint />} />
+                            <Route path="/services/complaint/update/:id" element={role === "ADMIN" && <RegisterComplaint />} />
                             <Route path="/services/complaint/my" element={<ComplaintList />} />
                             <Route path="/services/complaint/details/:id" element={<ComplaintDetails />} />
+
+
                             <Route path="/profile" element={<Profile />} />
                             <Route path="/profile/edit" element={<EditProfile />} />
 
@@ -66,7 +72,7 @@ const AppRoutes = () => {
                             <Route path="/project" element={<VillageProjects />} />
                             <Route path="/project/all" element={<VillageProjectList />} />
                             <Route path="/project/Details/:id" element={<VillageProjectDetails />} />
-                            <Route path="/project/edit/:id" element={role === "ADMIN" && <CreateVillageProject />} />
+                            <Route path="/project/update/:id" element={role === "ADMIN" && <CreateVillageProject />} />
 
                             <Route path="/users" element={role === "ADMIN" && <UserList />} />
                             <Route path="/users/details/:id" element={role === "ADMIN" && <UserDetails />} />
@@ -78,7 +84,9 @@ const AppRoutes = () => {
 
 
                             <Route path="/news" element={<NewsPage />} />
-                            <Route path="/news/create" element={<CreateNews />} />
+                            <Route path="/news/create" element={role === "ADMIN" && <CreateNews />} />
+                            <Route path="/news/edit/:id" element={role === "ADMIN" && <CreateNews />} />
+                            <Route path="/news/details/:id" element={<NewsDetails />} />
 
 
                             <Route path="/about" element={<AboutVillage />} />

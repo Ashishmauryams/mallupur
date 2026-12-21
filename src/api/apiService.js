@@ -69,6 +69,20 @@ export const getComplaintById = (id) => {
   );
 }
 
+export const getUpdateComplaintById = (id, data) => {
+  return axiosInstance.put(
+    API_URL.COMPLAINT.GET_UPDATE_BY_ID(id),
+    data
+  );
+}
+
+export const getDeleteComplaint = (id) => {
+  return axiosInstance.delete(
+    API_URL.COMPLAINT.GET_DELETE_COMPAINT_BY_ID(id)
+  );
+}
+
+
 // ==================== USER ====================
 
 export const getUserProfile = () => {
@@ -189,6 +203,12 @@ export const getAIChatAsk = (promptText) => {
   );
 };
 
+export const getAISumarryDetails = () => {
+  return axiosInstance.get(
+    API_URL.AICHAT.GET_AI_SUMARRY
+  );
+}
+
 // ---------------NOtification------------>
 
 export const getNotifications = () => {
@@ -216,13 +236,6 @@ export const getMarkAllAsRead = () => {
 }
 //<-----------------News------------------>
 
-// export const getCreateNews = (formData) => {
-//   return axiosInstance.post(
-//     API_URL.NEWS.GET_CREATE_NEWS,
-//     formData
-//   );
-// }
-
 export const getCreateNews = (formData) => {
   return axiosInstance.post(
     "/v1/news/admin/news",
@@ -241,9 +254,9 @@ export const getAllNews = () => {
   );
 }
 
-export const getNewsOneByAdmin = () => {
+export const getNewsByID = (id) => {
   return axiosInstance.get(
-    API_URL.NEWS.GET_NEWS_BY_ID
+    API_URL.NEWS.GET_NEWS_BY_ID(id)
   );
 }
 
@@ -257,5 +270,11 @@ export const getUpdateNews = (id, data) => {
 export const getDeleteNews = (id) => {
   return axiosInstance.delete(
     API_URL.NEWS.DELETE_NEWS(id)
+  );
+}
+
+export const getNewsByUser = () => {
+  return axiosInstance.get(
+    API_URL.NEWS.GET_NEWS_BY_USER
   );
 }

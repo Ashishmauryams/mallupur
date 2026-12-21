@@ -12,6 +12,7 @@ import {
     FileText,
 } from "lucide-react";
 import "./DynamicForm.scss";
+import DynamicLoader from "../DynamicLoader/DynamicLoader";
 
 const isFile = (value) =>
     typeof File !== "undefined" && value instanceof File;
@@ -71,6 +72,7 @@ function DynamicForm({
     const [values, setValues] = useState(() =>
         getInitialValues(fields, initialValues)
     );
+    const [removedExistingFiles, setRemovedExistingFiles] = useState({});
     const [errors, setErrors] = useState({});
     const [showPasswords, setShowPasswords] = useState({});
     const [formError, setFormError] = useState("");
@@ -83,7 +85,7 @@ function DynamicForm({
         setFormError("");
         setShowPasswords({});
         setFileInputKeys({});
-    }, []);
+    }, [initialValues, fields]);
 
     // Track object URLs created for selected image files and clean them up.
     const previewUrls = useMemo(() => {
@@ -119,6 +121,22 @@ function DynamicForm({
     };
 
     const getExistingFiles = (field) => {
+        // Agar existing image remove kar di gayi hai
+        if (removedExistingFiles[field.name]) {
+            return [];
+        }
+
+        // Agar user ne new image select ki hai,
+        // to existing image preview mat dikhao.
+        const selectedFiles = getFieldFiles(
+            values[field.name],
+            Boolean(field.multiple)
+        );
+
+        if (selectedFiles.length > 0) {
+            return [];
+        }
+
         const source =
             initialValues[field.name] ??
             field.existingFiles ??
@@ -126,22 +144,41 @@ function DynamicForm({
             field.previewUrl;
 
         if (!source) return [];
+
         if (Array.isArray(source)) {
             return source.map((item, index) =>
                 typeof item === "string"
-                    ? { url: item, name: `Existing image ${index + 1}`, key: `existing-${index}-${item}` }
-                    : { url: item.url || item.previewUrl, name: item.name || `Existing file ${index + 1}`, key: `existing-${index}-${item.url || item.name}` }
+                    ? {
+                        url: item,
+                        name: `Existing image ${index + 1}`,
+                        key: `existing-${index}-${item}`,
+                    }
+                    : {
+                        url: item.url || item.previewUrl,
+                        name: item.name || `Existing file ${index + 1}`,
+                        key: `existing-${index}-${item.url || item.name}`,
+                    }
             ).filter((item) => item.url);
         }
+
         if (typeof source === "string") {
-            return [{ url: source, name: "Current file", key: `existing-${source}` }];
+            return [{
+                url: source,
+                name: "Current image",
+                key: `existing-${source}`,
+            }];
         }
+
         if (typeof source === "object" && source.url) {
-            return [{ url: source.url, name: source.name || "Current file", key: `existing-${source.url}` }];
+            return [{
+                url: source.url,
+                name: source.name || "Current image",
+                key: `existing-${source.url}`,
+            }];
         }
+
         return [];
     };
-
     const validateFile = (file, field) => {
         if (field.acceptedTypes?.length) {
             const accepted = field.acceptedTypes.some((type) => {
@@ -263,7 +300,7 @@ function DynamicForm({
 
         setFormError("");
         try {
-            await onSubmit?.({ ...values });
+            await onSubmit?.({ ...values, removedExistingFiles });
         } catch (error) {
             setFormError(
                 error?.response?.data?.message ||
@@ -457,7 +494,7 @@ function DynamicForm({
                                     );
                                 })}
 
-                                {existingFiles.map((file, index) => (
+                                {/* {existingFiles.map((file, index) => (
                                     <div className="dynamic-form__preview" key={file.key}>
                                         {field.type === "image" ? (
                                             <img src={file.url} alt={`${field.label} existing ${index + 1}`} />
@@ -470,6 +507,44 @@ function DynamicForm({
                                         <span className="dynamic-form__preview-caption">
                                             {file.name || "Existing file"}
                                         </span>
+                                    </div>
+                                ))} */}
+                                {existingFiles.map((file, index) => (
+                                    <div className="dynamic-form__preview" key={file.key}>
+                                        {field.type === "image" ? (
+                                            <img
+                                                src={file.url}
+                                                alt={`${field.label} existing ${index + 1}`}
+                                            />
+                                        ) : (
+                                            <div className="dynamic-form__file-name">
+                                                <FileText size={18} />
+                                                <span>{file.name}</span>
+                                            </div>
+                                        )}
+
+                                        <span className="dynamic-form__preview-caption">
+                                            {file.name || "Existing file"}
+                                        </span>
+
+                                        {/* Remove existing image */}
+                                        <button
+                                            type="button"
+                                            className="dynamic-form__remove-file"
+                                            title="Remove existing image"
+                                            aria-label="Remove existing image"
+                                            disabled={loading || field.disabled}
+                                            onClick={() => {
+                                                setRemovedExistingFiles((previous) => ({
+                                                    ...previous,
+                                                    [field.name]: true,
+                                                }));
+
+                                                updateField(field, "");
+                                            }}
+                                        >
+                                            <X size={14} />
+                                        </button>
                                     </div>
                                 ))}
                             </div>
@@ -635,56 +710,59 @@ function DynamicForm({
     };
 
     return (
-        <form
-            className={`dynamic-form ${className}`}
-            onSubmit={handleSubmit}
-            noValidate
-        >
-            {(title || description) && (
-                <div className="dynamic-form__header">
-                    {title && <h2>{title}</h2>}
-                    {description && <p>{description}</p>}
-                </div>
-            )}
-
-            <div
-                className="dynamic-form__grid"
-                style={{
-                    "--dynamic-form-columns": Math.max(1, Math.min(Number(columns) || 1, 4)),
-                }}
+        <div style={{ position: "relative", width: "100%", minHeight: "220px"}}>
+            <DynamicLoader loading={loading} size={50} color="#059669" blur={0} />
+            <form
+                className={`dynamic-form ${className}`}
+                onSubmit={handleSubmit}
+                noValidate
             >
-                {fields.map(renderField)}
-            </div>
-
-            {formError && (
-                <div className="dynamic-form__form-error" role="alert">
-                    {formError}
-                </div>
-            )}
-
-            <div className="dynamic-form__footer">
-                {showReset && (
-                    <button
-                        type="button"
-                        className="dynamic-form__reset"
-                        onClick={handleReset}
-                        disabled={loading}
-                    >
-                        <RotateCcw size={16} />
-                        {resetText}
-                    </button>
+                {(title || description) && (
+                    <div className="dynamic-form__header">
+                        {title && <h2>{title}</h2>}
+                        {description && <p>{description}</p>}
+                    </div>
                 )}
 
-                <button
-                    type="submit"
-                    className="dynamic-form__submit"
-                    disabled={loading || submitDisabled}
+                <div
+                    className="dynamic-form__grid"
+                    style={{
+                        "--dynamic-form-columns": Math.max(1, Math.min(Number(columns) || 1, 4)),
+                    }}
                 >
-                    {loading && <LoaderCircle size={18} className="dynamic-form__spinner" />}
-                    {loading ? "Please wait..." : submitText}
-                </button>
-            </div>
-        </form>
+                    {fields.map(renderField)}
+                </div>
+
+                {formError && (
+                    <div className="dynamic-form__form-error" role="alert">
+                        {formError}
+                    </div>
+                )}
+
+                <div className="dynamic-form__footer">
+                    {showReset && (
+                        <button
+                            type="button"
+                            className="dynamic-form__reset"
+                            onClick={handleReset}
+                            disabled={loading}
+                        >
+                            <RotateCcw size={16} />
+                            {resetText}
+                        </button>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="dynamic-form__submit"
+                        disabled={loading || submitDisabled}
+                    >
+                        {loading && <LoaderCircle size={18} className="dynamic-form__spinner" />}
+                        {loading ? "Please wait..." : submitText}
+                    </button>
+                </div>
+            </form>
+        </div>
     );
 }
 

@@ -24,10 +24,13 @@ import Loading from "../../loader/Loading";
 import BackButton from "../../reuseableCopmonent/BackButton/BackButton";
 import ConfirmModal from "../../reuseableCopmonent/ConfirmModal/ConfirmModal";
 import { useAlert } from "../../../contextApi/AlertContext";
+import { useAuth } from "../../../contextApi/AuthContext";
 
 
 const VillageProjectList = () => {
     const navigate = useNavigate();
+    const { user } = useAuth();
+    const role = user?.role;
 
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("ALL");
@@ -351,29 +354,32 @@ const VillageProjectList = () => {
                                             View Details
                                         </button>
 
-                                        <div className="news-card-actions">
-                                            <button
-                                                type="button"
-                                                className="news-action-btn news-edit-btn"
-                                                title="Edit News"
-                                            // aria-label={`Edit ${item.title}`}
-                                            >
-                                                <Pencil size={16} />
-                                            </button>
+                                        {role === "ADMIN" &&
+                                            <div className="news-card-actions">
+                                                <button
+                                                    type="button"
+                                                    className="news-action-btn news-edit-btn"
+                                                    title="Edit News"
+                                                    aria-label={`Edit ${project?.title}`}
+                                                    onClick={() => { navigate(`/project/update/${project?.id}`) }}
+                                                >
+                                                    <Pencil size={16} />
+                                                </button>
 
-                                            <button
-                                                type="button"
-                                                className="news-action-btn news-delete-btn"
-                                                title="Delete News"
-                                                onClick={() => {
-                                                    setShowDeleteModal(true);
-                                                    setSelectedProjectId(project?.id);
-                                                }}
-                                            // aria-label={`Delete ${item.title}`}
-                                            >
-                                                <Trash2 size={16} />
-                                            </button>
-                                        </div>
+                                                <button
+                                                    type="button"
+                                                    className="news-action-btn news-delete-btn"
+                                                    title="Delete News"
+                                                    onClick={() => {
+                                                        setShowDeleteModal(true);
+                                                        setSelectedProjectId(project?.id);
+                                                    }}
+                                                    aria-label={`Delete ${project?.title}`}
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            </div>
+                                        }
                                     </div>
 
                                 </article>

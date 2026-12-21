@@ -1,0 +1,34 @@
+.loader-overlay {
+  --loader-bg: rgba(255, 255, 255, 0.55);
+  --loader-blur: 4px;
+  --loader-size: 36px;
+  --loader-border: 3px;
+  --loader-color: #2563eb;
+  --loader-track: rgba(37, 99, 235, 0.2);
+
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--loader-bg);
+  backdrop-filter: blur(var(--loader-blur));
+  -webkit-backdrop-filter: blur(var(--loader-blur));
+  border-radius: inherit;
+
+  &__spinner {
+    width: var(--loader-size);
+    height: var(--loader-size);
+    border: var(--loader-border) solid var(--loader-track);
+    border-top-color: var(--loader-color);
+    border-radius: 50%;
+    animation: loader-spin 0.75s linear infinite;
+  }
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
