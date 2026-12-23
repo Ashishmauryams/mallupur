@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./RegisterComplaint.scss";
 import SelectInput from "../../reuseableCopmonent/SelectInput/SelectInput";
-import { categoryOptions, priorityOptions } from "./option.js";
+import { categoryOptions, priorityOptions, statusOption } from "./option.js";
 import Input from "../../reuseableCopmonent/Input";
 import TextAreaInput from "../../reuseableCopmonent/TextAreaInput/TextAreaInput.jsx";
 import useValidation from "../../loginsign/useValidation.js";
@@ -52,6 +52,7 @@ const RegisterComplaint = () => {
         category: "",
         location: "",
         priority: "",
+        status: "" || "pending"
     });
 
     const [loading, setLoading] = useState(false);
@@ -81,7 +82,8 @@ const RegisterComplaint = () => {
                     description: data?.description || "",
                     category: data?.category || "",
                     location: data?.location || "",
-                    priority: data?.priority || ""
+                    priority: data?.priority || "",
+                    status: data?.status || "pending"
                 });
             }
 
@@ -231,16 +233,31 @@ const RegisterComplaint = () => {
 
                         {/* Location */}
 
-                        <Input
-                            label="Location"
-                            name="location"
-                            placeholder="Enter your location"
-                            value={formData.location}
-                            onChange={handleChange}
-                            error={error.location}
-                        // required
+                        <div className="form-row">
+                            <Input
+                                label="Location"
+                                name="location"
+                                placeholder="Enter your location"
+                                value={formData.location}
+                                onChange={handleChange}
+                                error={error.location}
+                            // required
 
-                        />
+                            />
+
+                            {isEditMode &&
+                                <SelectInput
+                                    label="Status"
+                                    name="status"
+                                    value={formData?.status}
+                                    onChange={handleChange}
+                                    options={statusOption}
+                                    placeholder="Select status"
+                                    //required
+                                    error={error?.status}
+                                />
+                            }
+                        </div>
 
                         <Button
                             text={isEditMode ? "Update Complaint" : "Register Complaint"}

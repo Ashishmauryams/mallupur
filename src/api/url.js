@@ -11,7 +11,8 @@ const API_URL = {
     DETAILS: "/v2/problems/my",
     DETAILS_BY_ID: (id) => `/v2/problems/${id}`,
     GET_UPDATE_BY_ID: (id) => `/v2/problems/update/${id}`,
-    GET_DELETE_COMPAINT_BY_ID: (id) => `/v2/problems/${id}`
+    GET_DELETE_COMPAINT_BY_ID: (id) => `/v2/problems/${id}`,
+    GET_ALL_COMPLAINT_BY_ADMIN: "/v2/problems"
   },
 
   USER: {

@@ -43,3 +43,18 @@ export const priorityOptions = [
         label: "High",
     }
 ];
+
+export const statusOption = [
+    {
+        value: "PENDING",
+        label: "Pending",
+    },
+    {
+        value: "PROGRESS",
+        label: "progress",
+    },
+    {
+        value: "RESOLVED",
+        label: "resolved",
+    }
+];

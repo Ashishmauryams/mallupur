@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import "./ComplaintList.scss";
-import { getComplaintDetails, getDeleteComplaint } from "../../../api/apiService";
+import { getAllCompanitByAdmin, getComplaintDetails, getDeleteComplaint } from "../../../api/apiService";
 import BackButton from "../../reuseableCopmonent/BackButton/BackButton";
 import ConfirmModal from "../../reuseableCopmonent/ConfirmModal/ConfirmModal";
 import { useAlert } from "../../../contextApi/AlertContext";
@@ -39,12 +39,20 @@ const ComplaintList = () => {
         try {
             setLoading(true);
             setError("");
+            let resp;
 
-            const response = await getComplaintDetails();
+            if (role === "ADMIN") {
+                resp = await getAllCompanitByAdmin();
+            } else {
+                resp = await getComplaintDetails();
+            }
+            if (resp?.status === 200) {
 
-            setComplaints(
-                Array.isArray(response?.data) ? response.data : []
-            );
+                setComplaints(
+                    Array.isArray(resp?.data) ? resp?.data : []
+                );
+            }
+
         } catch (err) {
             console.error(err);
 

@@ -82,6 +82,12 @@ export const getDeleteComplaint = (id) => {
   );
 }
 
+export const getAllCompanitByAdmin = () => {
+  return axiosInstance.get(
+    API_URL.COMPLAINT.GET_ALL_COMPLAINT_BY_ADMIN
+  );
+}
+
 
 // ==================== USER ====================
 
